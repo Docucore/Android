@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DocuCore"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".activity.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".activity.LoginMainActivity" />
+        <activity android:name=".activity.EmailLoginActivity" />
+        <activity android:name=".activity.SignupActivity" />
+        <activity android:name=".activity.SignupSuccessActivity" />
+        <activity
+            android:name=".activity.PaperSearchActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".activity.PaperSearchResultActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.PaperDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.PaperAiSummaryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.PaperViewerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.LibraryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.ProfileActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

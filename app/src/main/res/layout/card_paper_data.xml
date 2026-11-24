@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="22dp"
+    android:background="@drawable/bg_paper_card"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvCategory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_paper_category"
+        android:fontFamily="@font/pretendard_bold"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.025"
+        android:lineSpacingMultiplier="1.3"
+        android:paddingStart="6dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="4dp"
+        android:text="고에너지 물리학"
+        android:textColor="@color/primary_50"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/pretendard_bold"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.002"
+        android:lineSpacingMultiplier="1.3"
+        android:text="Calculation of prompt diphoton production cross sections at Tevatron and LHC energies"
+        android:textColor="@color/gray_95"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCategory" />
+
+    <TextView
+        android:id="@+id/tvTranslatedTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/pretendard_bold"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.025"
+        android:lineSpacingMultiplier="1.3"
+        android:text="테바트론 및 LHC 에너지에서의 직접 쌍광자 생성 단면적 계산"
+        android:textColor="@color/primary_50"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <LinearLayout
+        android:id="@+id/layoutInfo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toStartOf="@id/btnSave"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTranslatedTitle">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/pretendard_medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.025"
+                android:lineSpacingMultiplier="1.2"
+                android:text="2008-11-26"
+                android:textColor="@color/gray_50"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="14dp"
+                android:layout_marginHorizontal="4dp"
+                android:background="@color/gray_30" />
+
+            <TextView
+                android:id="@+id/tvAuthor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/pretendard_medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.025"
+                android:lineSpacingMultiplier="1.2"
+                android:maxLines="1"
+                android:text="Pavel Nadolsk"
+                android:textColor="@color/gray_50"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvViews"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/pretendard_medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.025"
+                android:lineSpacingMultiplier="1.2"
+                android:text="조회 999회"
+                android:textColor="@color/gray_30"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="14dp"
+                android:layout_marginHorizontal="4dp"
+                android:background="@color/gray_30" />
+
+            <TextView
+                android:id="@+id/tvSaves"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/pretendard_medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.025"
+                android:lineSpacingMultiplier="1.2"
+                android:text="저장 999회"
+                android:textColor="@color/gray_30"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnSave"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_save_paper"
+        android:drawableStart="@drawable/scrap"
+        android:drawablePadding="2dp"
+        android:fontFamily="@font/pretendard_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:minWidth="0dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:text="저장하기"
+        android:textColor="@color/primary_70"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@id/layoutInfo"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

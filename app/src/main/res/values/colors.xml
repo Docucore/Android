@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="primary_5">#F0F4FA</color>
+    <color name="primary_10">#EBF3FF</color>
+    <color name="primary_20">#C0D8FF</color>
+    <color name="primary_30">#94BDFF</color>
+    <color name="primary_40">#69A2FF</color>
+    <color name="primary_50">#3B82F6</color>
+    <color name="primary_60">#2869D4</color>
+    <color name="primary_70">#1853B2</color>
+    <color name="primary_80">#0C3E90</color>
+    <color name="primary_90">#042C6E</color>
+
+    <color name="kakao_yellow">#FFE600</color>
+
+    <color name="error_50">#EF4444</color>
+    <color name="error_60">#D60B03</color>
+
+    <color name="success_80">#10B981</color>
+
+    <color name="gray_5">#F5F5F5</color>
+    <color name="gray_10">#EBEBEB</color>
+    <color name="gray_30">#D1D1D1</color>
+    <color name="gray_40">#BDBDBD</color>
+    <color name="gray_50">#8F8F8F</color>
+    <color name="gray_60">#757575</color>
+    <color name="gray_90">#333333</color>
+    <color name="gray_95">#242424</color>
+
+    <color name="secondary_5">#FAF0F4</color>
+    <color name="secondary_15">#FAC3D9</color>
+    <color name="secondary_40">#F073A5</color>
+    <color name="secondary_50">#D65186</color>
+
+    <color name="drag">#DAEFFF</color>
+
+    <color name="background_50">#81B1FF</color>
+</resources>

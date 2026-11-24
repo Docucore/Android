@@ -1,0 +1,1118 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <title>Paper Viewer</title>
+
+    <script>
+
+        window.MathJax = {
+            tex: {
+                inlineMath: [
+                    ['$', '$'],
+                    ['\\(', '\\)']
+                ],
+                displayMath: [
+                    ['$$', '$$'],
+                    ['\\[', '\\]']
+                ],
+                tags: 'ams',
+                packages: {
+                    '[+]': ['ams', 'noerrors', 'noundefined']
+                }
+            },
+            loader: {
+                load: [
+                    '[tex]/ams',
+                    '[tex]/noerrors',
+                    '[tex]/noundefined'
+                ]
+            },
+            options: {
+                skipHtmlTags: [
+                    'script',
+                    'noscript',
+                    'style',
+                    'textarea',
+                    'pre',
+                    'code'
+                ]
+            }
+        };
+
+    </script>
+
+    <script
+            async
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+            onload="if (window.onMathJaxReady) window.onMathJaxReady();"
+            onerror="console.error('MathJax script failed to load');">
+    </script>
+
+    <style>
+        @font-face {
+            font-family: "Pretendard";
+            src: url("file:///android_res/font/pretendard_regular.ttf");
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: "Pretendard";
+            src: url("file:///android_res/font/pretendard_bold.ttf");
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+        }
+
+        body {
+            padding: 36px 20px 12px;
+            font-family: "Pretendard", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: none;
+        }
+
+        .paper-card {
+            width: 100%;
+            padding: 20px 20px 40px;
+            border: 1.4px solid #EBEBEB;
+            border-radius: 12px;
+            background: #FFFFFF;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .paper-title {
+            margin: 0;
+            color: #242424;
+            font-family: "Pretendard", sans-serif;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 130%;
+            letter-spacing: -1px;
+        }
+
+        .paper-translated-title {
+            margin-top: 8px;
+            color: #3B82F6;
+            font-family: "Pretendard", sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 130%;
+            letter-spacing: -0.028px;
+        }
+
+        .paper-author {
+            margin-top: 8px;
+            color: #757575;
+            font-family: "Pretendard", sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 120%;
+            letter-spacing: -0.3px;
+        }
+
+        .paper-coauthors {
+            margin-top: 4px;
+            color: #8F8F8F;
+            font-family: "Pretendard", sans-serif;
+            font-size: 10px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 120%;
+            letter-spacing: -0.4px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            margin-top: 40px;
+            background: #EBEBEB;
+        }
+
+        .section {
+            margin-top: 40px;
+        }
+
+        .section.sub {
+            margin-top: 20px;
+            margin-left: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .section-number {
+            flex-shrink: 0;
+            margin-right: 8px;
+            color: #242424;
+            font-family: "Pretendard", sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 130%;
+        }
+
+        .section-title {
+            flex: 1;
+            color: #242424;
+            font-family: "Pretendard", sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 130%;
+        }
+
+        .section-chevron {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            margin-left: 8px;
+        }
+
+        .section-content {
+            display: none;
+            margin-top: 16px;
+            color: #333333;
+            font-family: "Pretendard", sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 150%;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-width: 0;
+            max-width: 100%;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .section-content.open {
+            display: block;
+        }
+
+        .section-image {
+            display: block;
+            width: 100%;
+            height: 140px;
+            margin-top: 12px;
+            object-fit: contain;
+        }
+
+        .math {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.2em;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        mjx-container {
+            font-size: 1em !important;
+            max-width: 100%;
+        }
+
+        mjx-container[display="true"] {
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            margin: 8px 0 !important;
+        }
+
+        ::selection {
+            background: #DAEFFF;
+        }
+
+        ::-moz-selection {
+            background: #DAEFFF;
+        }
+
+        .saved-highlight {
+            padding: 0;
+            margin: 0;
+            background: #FAC3D9;
+            border-radius: 1px;
+            cursor: pointer;
+        }
+
+        #actionBubble {
+            position: fixed;
+            z-index: 9999;
+            display: none;
+            height: 26px;
+            padding: 6px 12px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 4px;
+            background: #333333;
+            color: #FFFFFF;
+            font-family: "Pretendard", sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 120%;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            transform: translateX(-50%);
+            box-sizing: border-box;
+            cursor: pointer;
+
+        }
+
+        #actionBubble::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            width: 10px;
+            height: 10px;
+            background: #333333;
+            transform: translateX(-50%) rotate(45deg);
+            border: none;
+            z-index: -1;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div id="paperCard" class="paper-card">
+    <div id="paperTitle" class="paper-title"></div>
+    <div id="paperTranslatedTitle" class="paper-translated-title"></div>
+    <div id="paperAuthor" class="paper-author"></div>
+    <div id="paperCoAuthors" class="paper-coauthors"></div>
+    <div id="sectionsContainer"></div>
+</div>
+
+<div id="actionBubble">
+    하이라이트
+</div>
+
+<script>
+    let paperData = null;
+    let currentLanguage = "ko";
+    let lastOpenedSectionId = null;
+    let pendingSelection = null;
+    let selectedHighlight = null;
+    let highlights = [];
+    let sections = [];
+    let highlightBusy = false;
+    let renderVersion = 0;
+    let mathJaxReady = false;
+
+    const downChevron = `
+        <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <path
+                d="M6 9L12 15L18 9"
+                stroke="#242424"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </svg>
+    `;
+
+    const upChevron = `
+        <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <path
+                d="M6 15L12 9L18 15"
+                stroke="#242424"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </svg>
+    `;
+
+    function normalizePaperText(value) {
+        const text = String(value ?? "").replace(/\r\n?/g, "\n");
+        const mathPattern = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\\begin\{(equation\*?|align\*?|gather\*?|multline\*?|flalign\*?|alignat\*?|split|cases|matrix|pmatrix|bmatrix|vmatrix|Vmatrix)\}[\s\S]*?\\end\{\2\}|\$[^\n$]+\$)/g;
+        const protectedParts = [];
+        const protectedText = text.replace(mathPattern, match => {
+            const token = "\uE000" + protectedParts.length + "\uE001";
+            protectedParts.push(match);
+            return token;
+        });
+
+        const normalized = protectedText
+            .split(/(\n[ \t]*\n+)/)
+            .map(part => {
+                if (/^\n[ \t]*\n/.test(part)) return "\n\n";
+                const lines = part.split("\n");
+                let result = lines[0] || "";
+                for (let i = 1; i < lines.length; i++) {
+                    const previous = lines[i - 1].trimEnd();
+                    const next = lines[i];
+                    const trimmed = next.trimStart();
+                    const isList = /^([-*•]|\(?\d+[.)]|\(?[a-zA-Z][.)])\s+/.test(trimmed);
+                    const isIndented = /^[ \t]{4,}\S/.test(next);
+                    const keepBreak = !previous.trim() || !trimmed || isList || isIndented;
+                    result += keepBreak ? "\n" + next : " " + trimmed;
+                }
+                return result;
+            }).join("");
+
+        return normalized.replace(/\uE000(\d+)\uE001/g, (_, index) => protectedParts[Number(index)]);
+    }
+
+    function getHighlightTextNodes(container) {
+        const nodes = [];
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+                const parent = node.parentElement;
+                if (!parent || parent.closest("mjx-container, mjx-assistive-mml, script, style")) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+
+        while (walker.nextNode()) {
+            nodes.push(walker.currentNode);
+        }
+        return nodes;
+    }
+
+    function selectionTouchesMath(range, content) {
+        return Array.from(content.querySelectorAll("mjx-container")).some(node => {
+            try {
+                return range.intersectsNode(node);
+            } catch (_) {
+                return false;
+            }
+        });
+    }
+
+    function typesetAndRestore(version) {
+        const restore = () => {
+            if (version !== renderVersion) return;
+            applySavedHighlights();
+        };
+
+        if (!mathJaxReady || !window.MathJax || !MathJax.typesetPromise) {
+            restore();
+            return;
+        }
+
+        MathJax.typesetPromise(
+            Array.from(document.querySelectorAll(".section-content"))
+        ).then(restore).catch(error => {
+            console.error("MathJax rendering failed:", error);
+            restore();
+        });
+    }
+
+    window.onMathJaxReady = function() {
+        if (!window.MathJax || !MathJax.startup || !MathJax.startup.promise) {
+            console.error("MathJax startup unavailable");
+            return;
+        }
+        MathJax.startup.promise.then(() => {
+            mathJaxReady = true;
+            renderSections();
+        }).catch(error => console.error("MathJax startup failed:", error));
+    };
+
+    function setSections(serverSections) {
+        sections = serverSections.map(section => ({
+            id: section.id,
+            sectionOrder: section.sectionOrder,
+            titleNum: "",
+            titleKo: section.title,
+            titleEn: section.title,
+            contentKo: section.contentKo,
+            contentEn: section.contentEn,
+            imageUrl: null,
+            level: 0,
+            dividerBefore: true
+        }));
+
+        renderSections();
+    }
+
+    function setPaperData(data) {
+        paperData = data;
+
+        document.getElementById("paperTitle").textContent =
+            data.title || "";
+
+        document.getElementById("paperTranslatedTitle").textContent =
+            data.translatedTitle || "";
+
+        document.getElementById("paperAuthor").textContent =
+            data.author || "";
+
+        document.getElementById("paperCoAuthors").textContent =
+            data.coAuthors || "";
+
+        renderSections();
+    }
+
+    function renderSections() {
+        const container = document.getElementById("sectionsContainer");
+
+        const version = ++renderVersion;
+        if (window.MathJax && MathJax.typesetClear) {
+            MathJax.typesetClear(
+                Array.from(container.querySelectorAll(".section-content"))
+            );
+        }
+        container.innerHTML = "";
+
+        sections.forEach(section => {
+            if (section.dividerBefore) {
+                const divider = document.createElement("div");
+                divider.className = "divider";
+                container.appendChild(divider);
+            }
+
+            const sectionElement = document.createElement("div");
+
+            sectionElement.className =
+                section.level === 1
+                    ? "section sub"
+
+                    : "section";
+
+            sectionElement.dataset.sectionId = section.id;
+
+            const header = document.createElement("div");
+            header.className = "section-header";
+
+            const number = document.createElement("div");
+            number.className = "section-number";
+            number.textContent = section.titleNum || "";
+            number.style.display = section.titleNum ? "" : "none";
+
+            const title = document.createElement("div");
+            title.className = "section-title";
+            title.textContent =
+                currentLanguage === "ko"
+                    ? section.titleKo
+                    : section.titleEn;
+
+            const chevron = document.createElement("div");
+            chevron.className = "section-chevron";
+            chevron.innerHTML = downChevron;
+
+            const content = document.createElement("div");
+            content.className = "section-content";
+            content.textContent = normalizePaperText(
+                currentLanguage === "ko"
+                    ? section.contentKo
+                    : section.contentEn
+            );
+
+            if (section.imageUrl) {
+                const image = document.createElement("img");
+
+                image.className = "section-image";
+                image.src = section.imageUrl;
+
+                content.appendChild(image);
+            }
+
+            header.appendChild(number);
+            header.appendChild(title);
+            header.appendChild(chevron);
+
+            sectionElement.appendChild(header);
+            sectionElement.appendChild(content);
+
+            container.appendChild(sectionElement);
+
+            header.addEventListener("click", () => {
+                toggleSection(
+                    section.id,
+                    content,
+                    chevron
+                );
+            });
+
+            if (lastOpenedSectionId === section.id) {
+                content.classList.add("open");
+                chevron.innerHTML = upChevron;
+            }
+        });
+
+        typesetAndRestore(version);
+    }
+
+    function toggleSection(
+        sectionId,
+        content,
+        chevron
+    ) {
+        const isOpen =
+            content.classList.contains("open");
+
+        if (isOpen) {
+            content.classList.remove("open");
+            chevron.innerHTML = downChevron;
+            return;
+        }
+
+        content.classList.add("open");
+        chevron.innerHTML = upChevron;
+
+        lastOpenedSectionId = sectionId;
+
+        if (
+            window.Android &&
+            Android.onSectionOpened
+        ) {
+            Android.onSectionOpened(sectionId);
+        }
+    }
+
+    function changeLanguage(language) {
+        currentLanguage = language;
+
+        hideActionBubble();
+
+        pendingSelection = null;
+        selectedHighlight = null;
+
+        window.getSelection()?.removeAllRanges();
+
+        renderSections();
+    }
+
+    function setServerHighlights(serverHighlights) {
+        highlights = Array.isArray(serverHighlights)
+            ? serverHighlights.map(item => ({
+                id: item.id,
+                sectionId: item.sectionId,
+                start: item.start,
+                end: item.end
+            }))
+            : [];
+
+        pendingSelection = null;
+        selectedHighlight = null;
+        highlightBusy = false;
+
+        hideActionBubble();
+        renderSections();
+    }
+
+    function getSectionElement(node) {
+        if (!node) {
+            return null;
+        }
+
+        const element =
+            node.nodeType === Node.ELEMENT_NODE
+                ? node
+                : node.parentElement;
+
+        return element
+            ? element.closest("[data-section-id]")
+            : null;
+    }
+
+
+function getTextOffset(container, targetNode, targetOffset) {
+    const range = document.createRange();
+    range.selectNodeContents(container);
+    range.setEnd(targetNode, targetOffset);
+
+    const walker = document.createTreeWalker(
+        container,
+        NodeFilter.SHOW_TEXT,
+        {
+            acceptNode(node) {
+                if (node.parentElement?.closest(
+                    "mjx-container, mjx-assistive-mml, script, style"
+                )) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        }
+    );
+
+    let offset = 0;
+
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const nodeRange = document.createRange();
+        nodeRange.selectNodeContents(node);
+
+        if (!range.intersectsNode(node)) {
+            continue;
+        }
+
+        if (
+            node === targetNode &&
+            targetNode.nodeType === Node.TEXT_NODE
+        ) {
+            offset += targetOffset;
+            break;
+        }
+
+        const comparison = node.compareDocumentPosition(targetNode);
+
+        if (comparison & Node.DOCUMENT_POSITION_FOLLOWING) {
+            offset += node.textContent.length;
+        } else if (node.contains(targetNode)) {
+            offset += Math.min(
+                targetOffset,
+                node.textContent.length
+            );
+            break;
+        } else {
+            break;
+        }
+    }
+
+    return offset;
+}
+
+
+    function showActionBubble(text, rect) {
+        const bubble =
+            document.getElementById("actionBubble");
+
+        bubble.textContent = text;
+        bubble.style.display = "inline-flex";
+
+        const centerX =
+            rect.left + rect.width / 2;
+
+        const topY = rect.top;
+
+        bubble.style.left =
+            centerX + "px";
+
+        bubble.style.top =
+            Math.max(4, topY - 31) + "px";
+
+        requestAnimationFrame(() => {
+            const bubbleRect =
+                bubble.getBoundingClientRect();
+
+            let correctedCenter = centerX;
+
+            if (bubbleRect.left < 4) {
+                correctedCenter +=
+                    4 - bubbleRect.left;
+            }
+
+            if (
+                bubbleRect.right >
+                window.innerWidth - 4
+            ) {
+                correctedCenter -=
+                    bubbleRect.right -
+                    (window.innerWidth - 4);
+            }
+
+            bubble.style.left =
+                correctedCenter + "px";
+        });
+    }
+
+    function hideActionBubble() {
+
+        const bubble =
+            document.getElementById("actionBubble");
+
+        bubble.style.display = "none";
+    }
+
+    document.addEventListener(
+        "selectionchange",
+        () => {
+            if (highlightBusy) {
+                return;
+            }
+
+            const selection =
+                window.getSelection();
+
+            if (
+                !selection ||
+                selection.rangeCount === 0 ||
+                selection.isCollapsed
+            ) {
+                return;
+            }
+
+            const text =
+                selection.toString().trim();
+
+            if (!text) {
+                return;
+            }
+
+            const range =
+                selection.getRangeAt(0);
+
+            const startSection =
+                getSectionElement(range.startContainer);
+
+            const endSection =
+                getSectionElement(range.endContainer);
+
+            if (
+                !startSection ||
+                !endSection ||
+                startSection !== endSection
+            ) {
+                hideActionBubble();
+                return;
+            }
+
+            const content =
+                startSection.querySelector(
+                    ".section-content"
+                );
+
+            if (
+                !content ||
+                !content.contains(range.startContainer) ||
+                !content.contains(range.endContainer)
+            ) {
+                hideActionBubble();
+                return;
+            }
+
+            if (selectionTouchesMath(range, content)) {
+                pendingSelection = null;
+                hideActionBubble();
+                return;
+            }
+
+            const start =
+                getTextOffset(
+                    content,
+                    range.startContainer,
+                    range.startOffset
+                );
+
+            const end =
+                getTextOffset(
+                    content,
+                    range.endContainer,
+                    range.endOffset
+                );
+
+            if (end <= start) {
+                return;
+            }
+
+            pendingSelection = {
+                sectionId: startSection.dataset.sectionId,
+                language: currentLanguage,
+                start: start,
+                end: end,
+                text: selection.toString()
+            };
+
+            selectedHighlight = null;
+
+            const rect =
+                range.getClientRects()[0];
+
+            if (rect) {
+                showActionBubble("하이라이트", rect);
+            }
+        }
+    );
+
+    document
+        .getElementById("actionBubble")
+        .addEventListener(
+            "pointerdown",
+            event => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (highlightBusy) {
+                    return;
+                }
+
+                if (selectedHighlight) {
+                    deleteHighlight(selectedHighlight);
+                    return;
+                }
+
+                if (pendingSelection) {
+                    createHighlight(pendingSelection);
+                }
+            }
+        );
+
+    function createHighlight(selectionData) {
+        if (highlightBusy) {
+            return;
+        }
+
+        if (
+            !window.Android ||
+            !Android.createHighlight
+        ) {
+            return;
+        }
+
+        highlightBusy = true;
+
+        Android.createHighlight(
+            selectionData.sectionId,
+            selectionData.start,
+            selectionData.end
+        );
+
+        window.getSelection()?.removeAllRanges();
+
+        pendingSelection = null;
+        selectedHighlight = null;
+
+        hideActionBubble();
+    }
+
+    function deleteHighlight(highlightElement) {
+        if (highlightBusy) {
+            return;
+        }
+
+        if (
+            !window.Android ||
+            !Android.deleteHighlight
+        ) {
+            return;
+        }
+
+        const highlightId =
+            Number(highlightElement.dataset.highlightId);
+
+        const section =
+            highlightElement.closest("[data-section-id]");
+
+        if (
+            !section ||
+            !Number.isInteger(highlightId) ||
+            highlightId <= 0
+        ) {
+            return;
+        }
+
+        highlightBusy = true;
+
+        Android.deleteHighlight(
+            section.dataset.sectionId,
+            highlightId
+        );
+
+        selectedHighlight = null;
+        pendingSelection = null;
+
+        hideActionBubble();
+    }
+
+    document.addEventListener(
+        "pointerdown",
+        event => {
+            const highlight =
+                event.target.closest(".saved-highlight");
+
+            if (!highlight) {
+                return;
+            }
+
+            event.preventDefault();
+
+            selectedHighlight = highlight;
+            pendingSelection = null;
+
+            window.getSelection()?.removeAllRanges();
+
+            const rect =
+                highlight.getBoundingClientRect();
+
+            showActionBubble("삭제", rect);
+        }
+    );
+
+    document.addEventListener(
+        "pointerdown",
+        event => {
+            if (
+                event.target.closest(".saved-highlight")
+            ) {
+                return;
+            }
+
+            if (event.target.id === "actionBubble") {
+                return;
+            }
+
+            selectedHighlight = null;
+            hideActionBubble();
+        }
+    );
+
+    function restoreViewerState(
+        savedSectionId,
+        savedHighlights
+    ) {
+        if (savedSectionId) {
+            lastOpenedSectionId = savedSectionId;
+        }
+
+        renderSections();
+    }
+
+    function applySavedHighlights() {
+        highlights.forEach(item => {
+            const section =
+                document.querySelector(
+                    `[data-section-id="${item.sectionId}"]`
+                );
+
+            if (!section) {
+                return;
+            }
+
+            const content =
+                section.querySelector(".section-content");
+
+            if (!content) {
+                return;
+            }
+
+            applyHighlightByOffset(content, item);
+        });
+    }
+
+    function applyHighlightByOffset(
+        container,
+        highlight
+    ) {
+        if (
+            !Number.isInteger(highlight.start) ||
+            !Number.isInteger(highlight.end) ||
+            highlight.start < 0 ||
+            highlight.end <= highlight.start
+        ) {
+            return;
+        }
+
+        const textNodes = getHighlightTextNodes(container);
+
+        let currentOffset = 0;
+
+        let startNode = null;
+        let startOffset = 0;
+
+        let endNode = null;
+        let endOffset = 0;
+
+        for (const node of textNodes) {
+            const length = node.textContent.length;
+
+            if (
+                !startNode &&
+                highlight.start >= currentOffset &&
+                highlight.start <= currentOffset + length
+            ) {
+                startNode = node;
+                startOffset =
+                    highlight.start - currentOffset;
+            }
+
+            if (
+                highlight.end >= currentOffset &&
+                highlight.end <= currentOffset + length
+            ) {
+                endNode = node;
+                endOffset =
+                    highlight.end - currentOffset;
+                break;
+            }
+
+            currentOffset += length;
+        }
+
+        if (!startNode || !endNode) {
+            return;
+        }
+
+        const range = document.createRange();
+
+        try {
+            range.setStart(startNode, startOffset);
+            range.setEnd(endNode, endOffset);
+
+            if (range.collapsed) {
+                return;
+            }
+
+            const mark =
+                document.createElement("span");
+
+            mark.className = "saved-highlight";
+            mark.dataset.highlightId = highlight.id;
+
+            try {
+                range.surroundContents(mark);
+            } catch (error) {
+                const fragment =
+                    range.extractContents();
+
+                mark.appendChild(fragment);
+                range.insertNode(mark);
+            }
+        } catch (error) {
+        }
+    }
+</script>
+
+</body>
+</html>
