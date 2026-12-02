@@ -5,7 +5,6 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
@@ -115,7 +114,6 @@ class PaperSearchResultActivity : AppCompatActivity() {
         val query = intent.getStringExtra("query")?.trim().orEmpty()
 
         if (query.isEmpty()) {
-            Log.e(TAG, "검색어가 전달되지 않았습니다.")
             return
         }
 
@@ -123,11 +121,8 @@ class PaperSearchResultActivity : AppCompatActivity() {
             .getString("access_token", null)
 
         if (token.isNullOrBlank()) {
-            Log.e(TAG, "로그인 토큰이 없습니다.")
             return
         }
-
-        Log.d(TAG, "검색 시작: $query")
 
         searchCall?.cancel()
 
@@ -145,42 +140,17 @@ class PaperSearchResultActivity : AppCompatActivity() {
                 ) {
                     if (isFinishing || isDestroyed) return
 
-                    Log.d(TAG, "HTTP 응답 코드: ${response.code()}")
-
                     if (!response.isSuccessful) {
                         val error = response.errorBody()?.string().orEmpty()
 
-                        Log.e(
-                            TAG,
-                            "검색 실패: HTTP ${response.code()}, $error"
-                        )
                         return
                     }
 
                     val results = response.body()
 
-                    results?.forEachIndexed { index, paper ->
-                        Log.d(
-                            TAG,
-                            "검색 응답 [$index] " +
-                                    "id=${paper.id}, " +
-                                    "category=${paper.category}, " +
-                                    "title=${paper.title}, " +
-                                    "titleKo=${paper.titleKo}, " +
-                                    "publicationDate=${paper.publicationDate}, " +
-                                    "author=${paper.author}, " +
-                                    "view=${paper.view}, " +
-                                    "save=${paper.save}"
-                        )
-                    }
-
                     if (results == null) {
-                        Log.e(TAG, "검색 응답 본문이 없습니다.")
                         return
                     }
-
-                    Log.d(TAG, "검색 결과: ${results.size}개")
-
 
                     val newPapers = results.map { paper ->
                         PaperResult(
@@ -203,10 +173,6 @@ class PaperSearchResultActivity : AppCompatActivity() {
 
                     updateSortedPapers()
 
-                    Log.d(
-                        TAG,
-                        "화면에 전달한 논문: ${adapter.itemCount}개"
-                    )
                 }
 
                 override fun onFailure(
@@ -215,7 +181,6 @@ class PaperSearchResultActivity : AppCompatActivity() {
                 ) {
                     if (call.isCanceled || isFinishing || isDestroyed) return
 
-                    Log.e(TAG, "검색 네트워크 오류", t)
                 }
             }
         )
@@ -228,7 +193,6 @@ class PaperSearchResultActivity : AppCompatActivity() {
             .getString("access_token", null)
 
         if (token.isNullOrBlank()) {
-            Log.e(TAG, "저장 실패: 로그인 토큰 없음")
             return
         }
 
@@ -250,17 +214,9 @@ class PaperSearchResultActivity : AppCompatActivity() {
                 if (isFinishing || isDestroyed) return
 
                 if (!response.isSuccessful) {
-                    Log.e(
-                        TAG,
-                        "논문 저장 실패: HTTP ${response.code()}"
-                    )
                     return
                 }
 
-                Log.d(
-                    TAG,
-                    "논문 저장 응답: paperId=${paper.paperId}, result=${response.body()}"
-                )
 
                 if (response.body() == true) {
                     paper.isSaved = true
@@ -278,7 +234,6 @@ class PaperSearchResultActivity : AppCompatActivity() {
 
                 if (call.isCanceled || isFinishing || isDestroyed) return
 
-                Log.e(TAG, "논문 저장 요청 오류", t)
             }
         })
     }

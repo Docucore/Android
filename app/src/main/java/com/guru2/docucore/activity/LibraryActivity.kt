@@ -3,7 +3,6 @@ package com.guru2.docucore.activity
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -181,7 +180,6 @@ class LibraryActivity : AppCompatActivity() {
             .getString("access_token", null)
 
         if (token.isNullOrBlank()) {
-            Log.e(TAG, "로그인 토큰이 없습니다.")
             return
         }
 
@@ -209,15 +207,10 @@ class LibraryActivity : AppCompatActivity() {
                 if (isFinishing || isDestroyed) return
 
                 if (!response.isSuccessful) {
-                    Log.e(
-                        TAG,
-                        "읽은 논문 조회 실패: HTTP ${response.code()}"
-                    )
                     return
                 }
 
                 val body = response.body() ?: return
-                Log.d("DocuCoreLibrary", "GET /mypage/read 실제 응답: $body")
 
                 val papers = parsePapers(
                     body,
@@ -235,17 +228,6 @@ class LibraryActivity : AppCompatActivity() {
                     showReadingPapers()
                 }
 
-                Log.d(
-                    TAG,
-                    "읽은 논문 조회 성공: ${papers.size}개"
-                )
-
-                papers.forEach {
-                    Log.d(
-                        TAG,
-                        "논문 ID=${it.id}, 조회수=${it.viewCount}, 저장수=${it.saveCount}, 진행률=${it.progress}%"
-                    )
-                }
             }
 
             override fun onFailure(
@@ -254,7 +236,6 @@ class LibraryActivity : AppCompatActivity() {
             ) {
                 if (call.isCanceled || isFinishing || isDestroyed) return
 
-                Log.e(TAG, "읽은 논문 조회 오류", t)
             }
         })
     }
@@ -275,15 +256,11 @@ class LibraryActivity : AppCompatActivity() {
                 if (isFinishing || isDestroyed) return
 
                 if (!response.isSuccessful) {
-                    Log.e(
-                        TAG,
-                        "저장한 논문 조회 실패: HTTP ${response.code()}"
-                    )
+
                     return
                 }
 
                 val body = response.body() ?: return
-                Log.d("DocuCoreLibrary", "GET /mypage/saved 실제 응답: $body")
 
                 val papers = parsePapers(
                     body,
@@ -302,10 +279,6 @@ class LibraryActivity : AppCompatActivity() {
                     LibraryTab.SAVED -> showSavedPapers()
                 }
 
-                Log.d(
-                    TAG,
-                    "저장한 논문 조회 성공: ${papers.size}개"
-                )
             }
 
             override fun onFailure(
@@ -314,7 +287,6 @@ class LibraryActivity : AppCompatActivity() {
             ) {
                 if (call.isCanceled || isFinishing || isDestroyed) return
 
-                Log.e(TAG, "저장한 논문 조회 오류", t)
             }
         })
     }
@@ -347,7 +319,6 @@ class LibraryActivity : AppCompatActivity() {
             )
 
             if (id.toIntOrNull() == null) {
-                Log.w(TAG, "유효하지 않은 논문 ID: $id")
                 return@forEach
             }
 
@@ -463,7 +434,6 @@ class LibraryActivity : AppCompatActivity() {
             .getString("access_token", null)
 
         if (token.isNullOrBlank()) {
-            Log.e(TAG, "논문 저장 실패: 로그인 토큰 없음")
             return
         }
 
@@ -479,10 +449,7 @@ class LibraryActivity : AppCompatActivity() {
                 if (isFinishing || isDestroyed) return
 
                 if (!response.isSuccessful) {
-                    Log.e(
-                        TAG,
-                        "논문 저장 실패: HTTP ${response.code()}"
-                    )
+
                     return
                 }
 
@@ -506,15 +473,8 @@ class LibraryActivity : AppCompatActivity() {
                         loadSavedPapers("Bearer $currentToken")
                     }
 
-                    Log.d(
-                        TAG,
-                        "논문 저장 성공: paperId=$paperId"
-                    )
                 } else {
-                    Log.d(
-                        TAG,
-                        "논문 저장 응답: paperId=$paperId, saved=$saved"
-                    )
+
                 }
             }
 
@@ -524,7 +484,6 @@ class LibraryActivity : AppCompatActivity() {
             ) {
                 if (call.isCanceled || isFinishing || isDestroyed) return
 
-                Log.e(TAG, "논문 저장 요청 오류", t)
             }
         })
     }
@@ -533,7 +492,7 @@ class LibraryActivity : AppCompatActivity() {
         val paperId = paper.id.toIntOrNull()
 
         if (paperId == null) {
-            Log.e(TAG, "논문 ID 변환 실패: ${paper.id}")
+
             return
         }
 

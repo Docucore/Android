@@ -68,24 +68,13 @@ class PaperSearchActivity : AppCompatActivity() {
 
     private var isTabMenuHidden = false
 
-    // true = 검색창 클릭으로 숨겨짐
-    // false = 5초 무동작으로 숨겨짐
     private var shouldAutoReturn = false
 
-    /*
-     * 논문검색 페이지 한정:
-     * GNB가 열린 상태에서 5초간 GNB 조작이 없으면
-     * Slide Down 후 그대로 숨김.
-     */
     private val hideTabMenuRunnable = Runnable {
         shouldAutoReturn = false
         hideTabMenu(autoReturn = false)
     }
 
-    /*
-     * 검색창 클릭으로 GNB가 숨겨졌을 때만 사용.
-     * 3초 후 다시 Slide Up.
-     */
     private val showTabMenuRunnable = Runnable {
         if (isTabMenuHidden && shouldAutoReturn) {
             showTabMenu()
@@ -126,7 +115,6 @@ class PaperSearchActivity : AppCompatActivity() {
         chipKeyword2.text = randomKeywords[1]
         chipKeyword3.text = randomKeywords[2]
 
-        // 논문검색 페이지는 GNB 열린 상태가 기본
         layoutTabMenu.translationY = 0f
         layoutTabMenu.alpha = 1f
         layoutTabMenu.visibility = View.VISIBLE
@@ -137,15 +125,7 @@ class PaperSearchActivity : AppCompatActivity() {
 
         isTabMenuHidden = false
 
-        /*
-         * 시스템바 처리
-         *
-         * 기존 화면 위치를 유지하기 위해
-         * systemBars.bottom을 그대로 root padding에 적용.
-         *
-         * 즉 앱의 bottom 기준은
-         * Android 하단 시스템바의 위쪽.
-         */
+
         ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, insets ->
 
             val systemBars =
@@ -165,10 +145,7 @@ class PaperSearchActivity : AppCompatActivity() {
 
         ViewCompat.requestApplyInsets(rootLayout)
 
-        /*
-         * 처음 화면 진입:
-         * GNB 열린 상태 → 5초 타이머 시작
-         */
+
         rootLayout.post {
             layoutTabMenu.translationY = 0f
             layoutTabMenu.visibility = View.VISIBLE
@@ -184,9 +161,6 @@ class PaperSearchActivity : AppCompatActivity() {
             startHideTimer()
         }
 
-        /*
-         * 추천 검색어
-         */
         chipKeyword1.setOnClickListener {
             setKeyword(
                 etSearch,
@@ -208,23 +182,12 @@ class PaperSearchActivity : AppCompatActivity() {
             )
         }
 
-        /*
-         * 검색 입력필드 클릭
-         *
-         * GNB Slide Down
-         * → 3초 무동작
-         * → GNB Slide Up
-         *
-         * 키보드가 떠 있어도 3초 후 다시 올라옴.
-         */
         etSearch.setOnTouchListener { view, event ->
 
             when (event.action) {
 
                 MotionEvent.ACTION_DOWN -> {
 
-                    // 검색창을 다시 터치하면
-                    // 3초 복귀 타이머도 다시 시작
                     handler.removeCallbacks(showTabMenuRunnable)
 
                     shouldAutoReturn = true
@@ -261,9 +224,6 @@ class PaperSearchActivity : AppCompatActivity() {
             false
         }
 
-        /*
-         * 검색 버튼
-         */
         btnSearch.setOnClickListener {
 
             val keyword = etSearch.text.toString().trim()
@@ -295,10 +255,6 @@ class PaperSearchActivity : AppCompatActivity() {
             }, 1500)
         }
 
-        /*
-         * GNB를 조작하면
-         * 5초 자동 숨김 타이머 리셋
-         */
         navLibrary.setOnTouchListener { _, event ->
 
             if (event.action == MotionEvent.ACTION_DOWN) {
@@ -361,9 +317,6 @@ class PaperSearchActivity : AppCompatActivity() {
         editText.setSelection(keyword.length)
     }
 
-    /*
-     * 열린 상태에서 5초 후 자동 숨김
-     */
     private fun startHideTimer() {
         handler.removeCallbacks(hideTabMenuRunnable)
 
@@ -375,10 +328,6 @@ class PaperSearchActivity : AppCompatActivity() {
         }
     }
 
-    /*
-     * GNB를 클릭했을 경우
-     * 5초 카운트 처음부터 다시 시작
-     */
     private fun resetHideTimer() {
 
         if (!isTabMenuHidden) {
@@ -391,10 +340,6 @@ class PaperSearchActivity : AppCompatActivity() {
         }
     }
 
-    /*
-     * 검색창 때문에 숨겨진 경우에만
-     * 3초 후 다시 올라옴
-     */
     private fun startShowTimer() {
 
         handler.removeCallbacks(showTabMenuRunnable)
@@ -410,17 +355,6 @@ class PaperSearchActivity : AppCompatActivity() {
         }
     }
 
-    /*
-     * GNB Slide Down
-     *
-     * autoReturn = true
-     * → 검색창 클릭
-     * → 3초 후 다시 올라옴
-     *
-     * autoReturn = false
-     * → 5초 무동작
-     * → 내려간 상태 유지
-     */
     private fun hideTabMenu(
         autoReturn: Boolean
     ) {
@@ -466,9 +400,6 @@ class PaperSearchActivity : AppCompatActivity() {
             .start()
     }
 
-    /*
-     * GNB Slide Up
-     */
     private fun showTabMenu() {
 
         if (!isTabMenuHidden) {
@@ -505,9 +436,6 @@ class PaperSearchActivity : AppCompatActivity() {
         return dp * resources.displayMetrics.density
     }
 
-    /*
-     * 로딩 아이콘 회전
-     */
     private fun startLoadingAnimation(
         imageView: ImageView
     ) {

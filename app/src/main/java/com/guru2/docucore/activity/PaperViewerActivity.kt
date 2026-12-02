@@ -7,7 +7,6 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.webkit.JavascriptInterface
@@ -166,7 +165,6 @@ class PaperViewerActivity : AppCompatActivity() {
 
     private fun loadPaperSections() {
         if (paperId <= 0) {
-            Log.e(TAG, "유효하지 않은 paperId: $paperId")
             return
         }
 
@@ -174,7 +172,6 @@ class PaperViewerActivity : AppCompatActivity() {
             .getString("access_token", null)
 
         if (token.isNullOrBlank()) {
-            Log.e(TAG, "로그인 토큰이 없습니다.")
             return
         }
 
@@ -195,17 +192,13 @@ class PaperViewerActivity : AppCompatActivity() {
                     if (isFinishing || isDestroyed) return
 
                     if (!response.isSuccessful) {
-                        Log.e(
-                            TAG,
-                            "전문 조회 실패: HTTP ${response.code()}"
-                        )
+
                         return
                     }
 
                     val sections = response.body()
 
                     if (sections == null) {
-                        Log.e(TAG, "전문 응답 본문이 없습니다.")
                         return
                     }
 
@@ -223,10 +216,6 @@ class PaperViewerActivity : AppCompatActivity() {
                     lastOpenedSectionOrder =
                         savedSectionId?.let { sectionOrders[it] }
 
-                    Log.d(
-                        TAG,
-                        "전문 조회 성공: ${sections.size}개 섹션"
-                    )
 
                     renderServerSections()
                     loadHighlights(sections)
@@ -238,7 +227,6 @@ class PaperViewerActivity : AppCompatActivity() {
                 ) {
                     if (call.isCanceled || isFinishing || isDestroyed) return
 
-                    Log.e(TAG, "전문 요청 오류", t)
                 }
             }
         )
@@ -459,10 +447,7 @@ class PaperViewerActivity : AppCompatActivity() {
 
                         sendHighlightsToWebView()
                     } else {
-                        Log.e(
-                            TAG,
-                            "하이라이트 조회 실패: ${response.code()}"
-                        )
+
                     }
                 }
 
@@ -472,9 +457,6 @@ class PaperViewerActivity : AppCompatActivity() {
                 ) {
                     highlightCalls.remove(call)
 
-                    if (!call.isCanceled) {
-                        Log.e(TAG, "하이라이트 조회 오류", t)
-                    }
                 }
             })
         }
@@ -542,10 +524,7 @@ class PaperViewerActivity : AppCompatActivity() {
                     serverHighlights.add(created)
                     sendHighlightsToWebView()
                 } else {
-                    Log.e(
-                        TAG,
-                        "하이라이트 생성 실패: ${response.code()}"
-                    )
+
                 }
             }
 
@@ -555,9 +534,6 @@ class PaperViewerActivity : AppCompatActivity() {
             ) {
                 highlightCalls.remove(call)
 
-                if (!call.isCanceled) {
-                    Log.e(TAG, "하이라이트 생성 오류", t)
-                }
             }
         })
     }
@@ -597,10 +573,7 @@ class PaperViewerActivity : AppCompatActivity() {
 
                     sendHighlightsToWebView()
                 } else {
-                    Log.e(
-                        TAG,
-                        "하이라이트 삭제 실패: ${response.code()}"
-                    )
+
                 }
             }
 
@@ -611,7 +584,6 @@ class PaperViewerActivity : AppCompatActivity() {
                 highlightCalls.remove(call)
 
                 if (!call.isCanceled) {
-                    Log.e(TAG, "하이라이트 삭제 오류", t)
                 }
             }
         })
@@ -631,10 +603,6 @@ class PaperViewerActivity : AppCompatActivity() {
             runOnUiThread {
                 lastOpenedSectionOrder = sectionOrders[sectionId]
 
-                Log.d(
-                    TAG,
-                    "열어 본 섹션: $sectionId, 순서=$lastOpenedSectionOrder"
-                )
             }
         }
 
@@ -676,7 +644,6 @@ class PaperViewerActivity : AppCompatActivity() {
             .getString("access_token", null)
 
         if (token.isNullOrBlank()) {
-            Log.e(TAG, "진행률 저장 실패: 로그인 토큰 없음")
             return
         }
 
@@ -690,26 +657,14 @@ class PaperViewerActivity : AppCompatActivity() {
                 call: Call<Void>,
                 response: Response<Void>
             ) {
-                if (response.isSuccessful) {
-                    Log.d(
-                        TAG,
-                        "진행률 저장 성공: paperId=$paperId, section=$sectionNumber"
-                    )
-                } else {
-                    Log.e(
-                        TAG,
-                        "진행률 저장 실패: HTTP ${response.code()}"
-                    )
-                }
+
             }
 
             override fun onFailure(
                 call: Call<Void>,
                 t: Throwable
             ) {
-                if (!call.isCanceled) {
-                    Log.e(TAG, "진행률 저장 요청 오류", t)
-                }
+
             }
         })
     }

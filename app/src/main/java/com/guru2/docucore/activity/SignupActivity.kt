@@ -7,7 +7,6 @@ import android.os.Handler
 import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
-import android.util.Log
 import android.util.Patterns
 import android.view.MotionEvent
 import android.view.View
@@ -279,10 +278,6 @@ class SignupActivity : AppCompatActivity() {
                     setInputEditingState(etEmail)
                     hideError(tvEmailError)
 
-                    Log.w(
-                        "SignupActivity",
-                        "Email check failed: HTTP ${response.code()}"
-                    )
                 }
 
                 updateButtonState()
@@ -305,7 +300,6 @@ class SignupActivity : AppCompatActivity() {
                 hideError(tvEmailError)
                 updateButtonState()
 
-                Log.e("SignupActivity", "Email check request failed", t)
             }
         })
     }
@@ -374,48 +368,22 @@ class SignupActivity : AppCompatActivity() {
                         val errorBody = response.errorBody()?.string()
                         JSONObject(errorBody ?: "{}").optString("code")
                     } catch (e: Exception) {
-                        Log.e(
-                            "SignupActivity",
-                            "Failed to parse signup error",
-                            e
-                        )
                         ""
                     }
 
-                    when (errorCode) {
-                        "USER_ALREADY_EXISTS" -> {
-                            if (etEmail.text.toString().trim() == email) {
-                                cancelEmailCheck()
-                                checkedEmail = email
-                                isEmailValid = false
+                    if (errorCode == "USER_ALREADY_EXISTS") {
+                        if (etEmail.text.toString().trim() == email) {
+                            cancelEmailCheck()
+                            checkedEmail = email
+                            isEmailValid = false
 
-                                setError(etEmail)
-                                showError(
-                                    tvEmailError,
-                                    "이미 가입된 이메일입니다."
-                                )
-                            }
-                        }
-
-                        "USERNAME_ALREADY_EXIST" -> {
-                            Log.w(
-                                "SignupActivity",
-                                "Signup failed: duplicate name"
-                            )
-                        }
-
-                        else -> {
-                            Log.w(
-                                "SignupActivity",
-                                "Signup conflict: unknown error code"
+                            setError(etEmail)
+                            showError(
+                                tvEmailError,
+                                "이미 가입된 이메일입니다."
                             )
                         }
                     }
-                } else {
-                    Log.w(
-                        "SignupActivity",
-                        "Signup failed: HTTP ${response.code()}"
-                    )
                 }
 
                 updateButtonState()
@@ -430,7 +398,6 @@ class SignupActivity : AppCompatActivity() {
                 isSigningUp = false
                 updateButtonState()
 
-                Log.e("SignupActivity", "Signup request failed", t)
             }
         })
     }

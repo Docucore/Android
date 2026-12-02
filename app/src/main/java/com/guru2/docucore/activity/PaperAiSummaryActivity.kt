@@ -6,7 +6,6 @@ import android.animation.ValueAnimator
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.util.Log
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -179,10 +178,6 @@ class PaperAiSummaryActivity : AppCompatActivity() {
                 if (isFinishing || isDestroyed) return
 
                 if (!response.isSuccessful) {
-                    Log.e(
-                        "DocuCoreSummary",
-                        "섹션 조회 실패: ${response.code()}"
-                    )
 
                     showSummaryMessage(
                         "AI 요약을 불러오지 못했습니다."
@@ -213,12 +208,6 @@ class PaperAiSummaryActivity : AppCompatActivity() {
                     isFinishing ||
                     isDestroyed
                 ) return
-
-                Log.e(
-                    "DocuCoreSummary",
-                    "AI 요약 조회 오류",
-                    t
-                )
 
                 showSummaryMessage(
                     "AI 요약을 불러오지 못했습니다."
@@ -863,7 +852,6 @@ class PaperAiSummaryActivity : AppCompatActivity() {
             ) {
                 if (isFinishing || isDestroyed) return
                 if (!response.isSuccessful) {
-                    Log.e("DocuCoreSummary", "추천 논문 조회 실패: ${response.code()}")
                     return
                 }
 
@@ -895,7 +883,6 @@ class PaperAiSummaryActivity : AppCompatActivity() {
                 t: Throwable
             ) {
                 if (call.isCanceled || isFinishing || isDestroyed) return
-                Log.e("DocuCoreSummary", "추천 논문 네트워크 오류", t)
             }
         })
     }
@@ -917,7 +904,6 @@ class PaperAiSummaryActivity : AppCompatActivity() {
                 saveCalls.remove(call)
                 if (isFinishing || isDestroyed) return
                 if (!response.isSuccessful) {
-                    Log.e("DocuCoreSummary", "추천 논문 저장 실패: ${response.code()}")
                     return
                 }
                 if (response.body() == true) {
@@ -929,7 +915,6 @@ class PaperAiSummaryActivity : AppCompatActivity() {
             override fun onFailure(call: Call<Boolean>, t: Throwable) {
                 saveCalls.remove(call)
                 if (call.isCanceled || isFinishing || isDestroyed) return
-                Log.e("DocuCoreSummary", "추천 논문 저장 오류", t)
             }
         })
     }

@@ -5,7 +5,6 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -118,7 +117,6 @@ class PaperDetailActivity : AppCompatActivity() {
 
     private fun loadAbstract() {
         if (paperId <= 0) {
-            Log.e("DocuCoreDetail", "paperId가 없습니다.")
             showAbstractUnavailable()
             return
         }
@@ -127,7 +125,6 @@ class PaperDetailActivity : AppCompatActivity() {
             .getString("access_token", null)
 
         if (token.isNullOrBlank()) {
-            Log.e("DocuCoreDetail", "로그인 토큰이 없습니다.")
             showAbstractUnavailable()
             return
         }
@@ -147,10 +144,7 @@ class PaperDetailActivity : AppCompatActivity() {
                     if (isFinishing || isDestroyed) return
 
                     if (!response.isSuccessful) {
-                        Log.e(
-                            "DocuCoreDetail",
-                            "섹션 조회 실패: HTTP ${response.code()}"
-                        )
+
                         showAbstractUnavailable()
                         return
                     }
@@ -158,12 +152,7 @@ class PaperDetailActivity : AppCompatActivity() {
                     val sections = response.body().orEmpty()
 
                     sections.forEach { section ->
-                        Log.d(
-                            "DocuCoreDetail",
-                            "sectionType=${section.sectionType}, " +
-                                    "sectionTitle=${section.sectionTitle}, " +
-                                    "sectionOrder=${section.sectionOrder}"
-                        )
+
                     }
 
                     val abstractSection = sections.firstOrNull { section ->
@@ -176,10 +165,7 @@ class PaperDetailActivity : AppCompatActivity() {
                     }
 
                     if (abstractSection == null) {
-                        Log.d(
-                            "DocuCoreDetail",
-                            "초록에 해당하는 섹션을 찾지 못했습니다."
-                        )
+
                         showAbstractUnavailable()
                         return
                     }
@@ -199,11 +185,6 @@ class PaperDetailActivity : AppCompatActivity() {
                         koreanAbstract.ifEmpty {
                             "한글 초록이 제공되지 않았습니다."
                         }
-
-                    Log.d(
-                        "DocuCoreDetail",
-                        "초록 조회 완료: paperId=$paperId"
-                    )
                 }
 
                 override fun onFailure(
@@ -212,11 +193,6 @@ class PaperDetailActivity : AppCompatActivity() {
                 ) {
                     if (call.isCanceled || isFinishing || isDestroyed) return
 
-                    Log.e(
-                        "DocuCoreDetail",
-                        "초록 조회 오류",
-                        t
-                    )
 
                     showAbstractUnavailable()
                 }
